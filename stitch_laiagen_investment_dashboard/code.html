@@ -1,0 +1,309 @@
+<!DOCTYPE html><html class="light" lang="es" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Laiagen AI | Calculadora de Inversión IA</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4c1d95", // Laiagen Deep Purple
+                        "secondary": "#10b981", // Mint/Emerald Accent
+                        "on-background": "#111c2d",
+                        "surface": "#ffffff",
+                        "background": "#f8fafc",
+                        "outline": "#e2e8f0",
+                        "on-surface-variant": "#64748b",
+                        "surface-container": "#f1f5f9"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "margin-desktop": "40px",
+                        "stack-lg": "48px",
+                        "container-max": "1440px",
+                        "stack-sm": "12px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "stack-md": "24px"
+                    },
+                    fontFamily: {
+                        "headline": ["Plus Jakarta Sans", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #f8fafc;
+            color: #111827;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .premium-shadow {
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.02), 0 1px 2px -1px rgba(0, 0, 0, 0.02);
+        }
+        .premium-card {
+            background: white;
+            border: 1px solid #f1f5f9;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+        .active-plan-ring {
+            box-shadow: 0 0 0 2px #4c1d95;
+            background-color: #f5f3ff;
+            border-color: transparent;
+        }
+        input:focus {
+            outline: none;
+            border-color: #4c1d95 !important;
+            box-shadow: 0 0 0 1px #4c1d95 !important;
+        }
+        .table-row-hover:hover {
+            background-color: #fbfcfe;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+<!-- Header -->
+<header class="bg-white/80 backdrop-blur-md border-b border-slate-100 px-margin-desktop py-6 sticky top-0 z-50">
+<div class="max-w-container-max mx-auto flex justify-between items-center w-full">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-extrabold text-primary tracking-tight font-headline">Laiagen&nbsp;</span>
+<div class="h-10 w-[1px] bg-slate-200"></div>
+<div>
+<h1 class="font-headline text-xl font-bold text-slate-900 leading-tight">Calculadora de inversión IA</h1>
+
+</div>
+</div>
+</div>
+</header>
+<main class="flex-grow px-margin-desktop py-stack-lg max-w-container-max mx-auto w-full flex flex-col gap-10">
+<!-- Plan Selection -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Option 01 -->
+<button class="flex flex-col p-6 rounded-2xl premium-card text-left group hover:scale-[1.02] opacity-60" data-original-label="OPCIÓN 01">
+<span class="font-mono text-[10px] font-bold uppercase tracking-widest mb-3 text-slate-400">OPCIÓN 01</span>
+<h3 class="font-headline text-lg font-bold text-slate-800 mb-2">IA Start System</h3>
+
+<div class="absolute top-4 right-4"></div></button>
+<!-- Option 02 (Active) -->
+<button class="flex flex-col p-6 rounded-2xl premium-card text-left relative opacity-60" data-original-label="OPCIÓN">
+<div class="absolute top-4 right-4">
+
+</div>
+<span class="font-mono text-[10px] font-bold uppercase tracking-widest mb-3 text-slate-400">OPCIÓN</span>
+<h3 class="font-headline text-lg font-bold text-primary mb-2">IA Sales System</h3>
+
+<div class="absolute top-4 right-4"></div></button>
+<!-- Option 03 -->
+<button class="flex flex-col p-6 rounded-2xl premium-card text-left hover:opacity-100 hover:scale-[1.02] opacity-60" data-original-label="OPCIÓN 03">
+<span class="font-mono text-[10px] font-bold uppercase tracking-widest mb-3 text-slate-400">OPCIÓN 03</span>
+<h3 class="font-headline text-lg font-bold text-slate-800 mb-2">IA Growth System</h3>
+
+<div class="absolute top-4 right-4"></div><div class="absolute top-4 right-4"></div></button>
+<!-- Option 04 -->
+<button class="flex flex-col p-6 rounded-2xl premium-card text-left hover:opacity-100 hover:scale-[1.02] active-plan-ring scale-[1.02]" data-original-label="OPCIÓN 04">
+<span class="font-mono text-[10px] font-bold uppercase tracking-widest mb-3 text-primary">SELECCIONADO</span>
+<h3 class="font-headline text-lg font-bold text-slate-800 mb-2">IA Enterprise System</h3>
+
+<div class="absolute top-4 right-4"></div><div class="absolute top-4 right-4"></div><div class="absolute top-4 right-4"></div><div class="absolute top-4 right-4"><span class="material-symbols-outlined text-primary fill-1">check_circle</span></div></button>
+</section>
+<!-- Main Workspace -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- Integrations Setup Card -->
+<div class="premium-card rounded-2xl flex flex-col h-full overflow-hidden">
+<div class="px-8 py-6 border-b border-slate-50 flex justify-between items-center bg-slate-50/30">
+<div>
+<h2 class="font-headline text-lg font-bold text-slate-800">Setup de Integraciones</h2>
+
+</div>
+
+</div>
+<div class="p-8 flex-grow custom-scrollbar overflow-y-auto min-h-[400px]">
+<table class="w-full">
+<thead>
+<tr class="text-left border-b border-slate-100">
+<th class="pb-4 font-mono text-[11px] font-bold text-slate-400 uppercase tracking-wider">ITEM</th>
+<th class="pb-4 font-mono text-[11px] font-bold text-slate-400 uppercase tracking-wider text-right">Valor</th>
+<th class="pb-4 font-mono text-[11px] font-bold text-slate-400 uppercase tracking-wider text-right">Cant.</th>
+<th class="pb-4 font-mono text-[11px] font-bold text-slate-400 uppercase tracking-wider text-right">Total</th>
+<th class="pb-4 w-12"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-50">
+<tr class="table-row-hover transition-colors">
+<td class="py-5 font-body text-sm font-semibold text-slate-700">CRM Integration Layer</td>
+<td class="py-5 font-mono text-sm text-right text-slate-500"><div class="flex items-center justify-end gap-1"><span class="text-slate-400 text-xs">$</span><input class="w-24 h-9 bg-slate-50 border border-slate-200 rounded-lg text-right text-sm font-mono focus:ring-1" type="text" value="450.000"></div></td>
+<td class="py-5 text-right">
+<input class="w-14 h-9 bg-slate-50 border border-slate-200 rounded-lg text-center text-sm font-mono focus:ring-1" type="number" value="1">
+</td>
+<td class="py-5 font-mono text-sm font-bold text-right text-slate-800">$ 450.000</td>
+<td class="py-5 text-right">
+<button class="text-slate-300 hover:text-red-500 transition-colors"><span class="material-symbols-outlined text-lg">delete</span></button>
+</td>
+</tr>
+<tr class="table-row-hover transition-colors">
+<td class="py-5 font-body text-sm font-semibold text-slate-700">WhatsApp API Flow</td>
+<td class="py-5 font-mono text-sm text-right text-slate-500"><div class="flex items-center justify-end gap-1"><span class="text-slate-400 text-xs">$</span><input class="w-24 h-9 bg-slate-50 border border-slate-200 rounded-lg text-right text-sm font-mono focus:ring-1" type="text" value="450.000"></div></td>
+<td class="py-5 text-right">
+<input class="w-14 h-9 bg-slate-50 border border-slate-200 rounded-lg text-center text-sm font-mono focus:ring-1" type="number" value="2">
+</td>
+<td class="py-5 font-mono text-sm font-bold text-right text-slate-800">$ 580.000</td>
+<td class="py-5 text-right">
+<button class="text-slate-300 hover:text-red-500 transition-colors"><span class="material-symbols-outlined text-lg">delete</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="mt-12 flex flex-col gap-4 border-t border-slate-100 pt-8"><button class="flex items-center justify-center gap-2 py-2 px-4 border border-slate-200 rounded-lg text-xs font-bold text-slate-500 hover:bg-slate-50 transition-colors mb-4 w-fit hidden"><span class="material-symbols-outlined text-sm">add</span> Agregar integración <span class="text-[9px] bg-primary/10 text-primary px-1.5 py-0.5 rounded uppercase">Enterprise</span></button>
+<div class="flex justify-between items-center px-4 py-3 bg-slate-50/50 rounded-xl">
+<div class="flex flex-col"><span class="text-xs font-bold text-slate-400 uppercase tracking-tighter">Descuento %</span><div class="flex items-center gap-1"><input class="bg-transparent border-0 p-0 text-sm font-bold text-primary focus:ring-0 placeholder:text-slate-300 w-16" placeholder="0" type="text"><span class="text-primary font-bold text-sm">%</span></div></div>
+<div class="text-right">
+<span class="block text-[10px] font-bold text-slate-400 uppercase">Subtotal</span>
+<span class="font-mono text-sm text-slate-600">$ 1.030.000</span>
+</div>
+</div>
+</div>
+</div>
+<div class="p-8 bg-slate-50/30 border-t border-slate-100">
+<div class="flex justify-between items-center mb-6">
+<span class="font-headline font-bold text-slate-800">Inversión Setup</span>
+<span class="font-mono text-2xl font-extrabold text-primary">$ 927.000</span>
+</div>
+<button class="w-full bg-primary text-white font-headline py-4 rounded-xl font-bold shadow-xl shadow-primary/20 hover:bg-indigo-900 transition-all flex justify-center items-center gap-3"> Calcular Integraciones</button>
+</div>
+</div>
+<!-- Costs Calculator Card -->
+<div class="premium-card rounded-2xl flex flex-col h-full overflow-hidden">
+<div class="px-8 py-6 border-b border-slate-50 flex justify-between items-center bg-slate-50/30">
+<div>
+<h2 class="font-headline text-lg font-bold text-slate-800">Calculadora de Costos</h2>
+
+</div>
+
+</div>
+<div class="p-8 flex-grow overflow-x-auto custom-scrollbar">
+<table class="w-full">
+<thead>
+<tr class="text-left border-b border-slate-100"><th class="pb-4 font-mono text-[11px] font-bold text-slate-400 uppercase tracking-wider">Items</th><th class="pb-4 font-mono text-[11px] font-bold text-slate-400 uppercase tracking-wider text-right">Cantidad</th><th class="pb-4 font-mono text-[11px] font-bold text-slate-400 uppercase tracking-wider text-right">Mes 1</th><th class="pb-4 font-mono text-[11px] font-bold text-slate-400 uppercase tracking-wider text-right">Usado</th><th class="pb-4 font-mono text-[11px] font-bold text-slate-400 uppercase tracking-wider text-right">Saldo</th><th class="pb-4 font-mono text-[11px] font-bold text-slate-400 uppercase tracking-wider text-right">Cant. Agregada</th><th class="pb-4 font-mono text-[11px] font-bold text-slate-400 uppercase tracking-wider text-right">Mes Agregado</th></tr>
+</thead>
+<tbody class="divide-y divide-slate-50"><tr class="table-row-hover transition-colors"><td class="py-4 font-body text-sm font-bold text-slate-400">Integraciones</td>
+<td class="py-4 text-right font-mono text-xs text-slate-400">-</td>
+<td class="py-4 text-right font-mono text-xs text-slate-800 bg-slate-50/50">$ 927.000</td>
+<td class="py-4 text-right font-mono text-xs text-slate-400">-</td>
+<td class="py-4 text-right font-mono text-xs text-slate-400">-</td>
+<td class="py-4 text-right font-mono text-xs text-slate-400">-</td>
+<td class="py-4 text-right font-mono text-xs text-slate-800 bg-slate-50/50">$ 927.000</td></tr><tr class="table-row-hover transition-colors"><td class="py-4 font-body text-sm font-bold text-primary">Minutos Voz IA</td><td class="py-4 text-right"><input class="w-16 h-8 text-right bg-slate-50 border border-slate-200 rounded-lg focus:ring-1 font-mono text-xs px-2" type="text" value="5,000"></td><td class="py-4 text-right font-mono text-xs text-slate-500">$ 150.000</td><td class="py-4 text-right"><input class="w-12 h-8 text-right bg-slate-50 border border-slate-200 rounded-lg focus:ring-1 font-mono text-xs text-secondary font-bold px-2" type="text" value="0"></td><td class="py-4 text-right font-mono text-xs text-slate-500">5,000</td><td class="py-4 text-right"><input class="w-12 h-8 text-right bg-slate-50 border border-slate-200 rounded-lg focus:ring-1 font-mono text-xs px-2" type="text" value="1,000"></td><td class="py-4 text-right font-mono text-xs font-bold text-slate-800">$ 30.000</td></tr><tr class="table-row-hover transition-colors"><td class="py-4 font-body text-sm font-bold text-primary">Mensajes IA</td><td class="py-4 text-right"><input class="w-16 h-8 text-right bg-slate-50 border border-slate-200 rounded-lg focus:ring-1 font-mono text-xs px-2" type="text" value="10,000"></td><td class="py-4 text-right font-mono text-xs text-slate-500">$ 100.000</td><td class="py-4 text-right"><input class="w-12 h-8 text-right bg-slate-50 border border-slate-200 rounded-lg focus:ring-1 font-mono text-xs text-secondary font-bold px-2" type="text" value="0"></td><td class="py-4 text-right font-mono text-xs text-slate-500">10,000</td><td class="py-4 text-right"><input class="w-12 h-8 text-right bg-slate-50 border border-slate-200 rounded-lg focus:ring-1 font-mono text-xs px-2" type="text" value="2,000"></td><td class="py-4 text-right font-mono text-xs font-bold text-slate-800">$ 20.000</td></tr><tr class="table-row-hover transition-colors"><td class="py-4 font-body text-sm font-bold text-primary">Webhooks</td><td class="py-4 text-right"><input class="w-16 h-8 text-right bg-slate-50 border border-slate-200 rounded-lg focus:ring-1 font-mono text-xs px-2" type="text" value="1,000"></td><td class="py-4 text-right font-mono text-xs text-slate-500">$ 50.000</td><td class="py-4 text-right"><input class="w-12 h-8 text-right bg-slate-50 border border-slate-200 rounded-lg focus:ring-1 font-mono text-xs text-secondary font-bold px-2" type="text" value="0"></td><td class="py-4 text-right font-mono text-xs text-slate-500">1,000</td><td class="py-4 text-right"><input class="w-12 h-8 text-right bg-slate-50 border border-slate-200 rounded-lg focus:ring-1 font-mono text-xs px-2" type="text" value="500"></td><td class="py-4 text-right font-mono text-xs font-bold text-slate-800">$ 25.000</td></tr><tr class="table-row-hover transition-colors"><td class="py-4 font-body text-sm font-bold text-primary">Email</td><td class="py-4 text-right"><input class="w-16 h-8 text-right bg-slate-50 border border-slate-200 rounded-lg focus:ring-1 font-mono text-xs px-2" type="text" value="2,500"></td><td class="py-4 text-right font-mono text-xs text-slate-500">$ 25.000</td><td class="py-4 text-right"><input class="w-12 h-8 text-right bg-slate-50 border border-slate-200 rounded-lg focus:ring-1 font-mono text-xs text-secondary font-bold px-2" type="text" value="0"></td><td class="py-4 text-right font-mono text-xs text-slate-500">2,500</td><td class="py-4 text-right"><input class="w-12 h-8 text-right bg-slate-50 border border-slate-200 rounded-lg focus:ring-1 font-mono text-xs px-2" type="text" value="1,000"></td><td class="py-4 text-right font-mono text-xs font-bold text-slate-800">$ 10.000</td></tr></tbody>
+</table>
+</div>
+<div class="p-8 border-t border-slate-100 bg-slate-50/30">
+<div class="grid grid-cols-2 gap-4">
+<button class="bg-white border-2 border-primary text-primary font-headline py-4 rounded-xl font-bold hover:bg-primary/5 transition-all text-sm">
+                        Calcular Mes 1
+                    </button>
+<button class="bg-primary text-white font-headline py-4 rounded-xl font-bold shadow-xl shadow-primary/10 hover:bg-indigo-900 transition-all text-sm">Calcular Mes Agregado</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Final Results Row -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6"><!-- Costo de Integraciones -->
+<div class="bg-white border-2 border-primary/20 p-8 rounded-2xl shadow-sm flex flex-col justify-between">
+    <span class="font-mono text-[11px] font-bold text-slate-400 uppercase tracking-widest">Costo de Integraciones</span>
+    <div class="mt-4">
+        <span class="text-3xl font-mono font-extrabold text-primary">$ 927.000</span>
+        
+    </div>
+</div>
+
+<!-- Total Mes 1 -->
+<div class="bg-white border border-slate-100 p-8 rounded-2xl shadow-sm flex flex-col justify-between">
+    <span class="font-mono text-[11px] font-bold text-slate-400 uppercase tracking-widest">Total Mes 1</span>
+    <div class="mt-4">
+        <span class="text-3xl font-mono font-extrabold text-slate-800">$ 355.000</span>
+        
+    </div>
+</div>
+
+<!-- Total Mes Agregado (Active State) -->
+<div class="bg-secondary/5 border-2 border-secondary p-8 rounded-2xl shadow-sm flex flex-col justify-between relative">
+    <div class="absolute top-4 right-4">
+        
+    </div>
+    <span class="font-mono text-[11px] font-bold text-secondary uppercase tracking-widest">Total Mes Agregado</span>
+    <div class="mt-4">
+        <span class="text-3xl font-mono font-extrabold text-slate-900">$ 1.282.000</span>
+        
+    </div>
+</div></section>
+</main>
+<footer class="bg-white border-t border-slate-100 px-margin-desktop py-8 mt-12">
+<div class="max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center w-full gap-6"><div class="flex items-center gap-4">
+    <span class="font-headline font-extrabold text-primary text-xl">Laiagen AI</span>
+    <span class="text-slate-400 text-xs border-l border-slate-200 pl-4">© 2024 Premium Institutional Calculators</span>
+</div></div>
+</footer>
+<script>
+    // Visual toggles for plan selection (Logic maintained)
+    document.querySelectorAll('section:first-of-type button').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('section:first-of-type button').forEach(b => {
+                b.classList.remove('active-plan-ring', 'scale-[1.02]');
+                b.classList.add('opacity-60');
+                const check = b.querySelector('.material-symbols-outlined');
+                if (check) check.remove();
+                
+                const label = b.querySelector('.font-mono');
+                if (label && !label.innerText.includes('OPCIÓN')) {
+                    const originalText = b.dataset.originalLabel || "OPCIÓN";
+                    label.innerText = originalText;
+                    label.classList.remove('text-primary');
+                    label.classList.add('text-slate-400');
+                }
+            });
+
+            this.classList.add('active-plan-ring', 'scale-[1.02]');
+            this.classList.remove('opacity-60');
+            
+            const label = this.querySelector('.font-mono');
+            if (label) {
+                if (!this.dataset.originalLabel) this.dataset.originalLabel = label.innerText;
+                label.innerText = "SELECCIONADO";
+                label.classList.add('text-primary');
+                label.classList.remove('text-slate-400');
+            }
+
+            const checkContainer = document.createElement('div');
+            checkContainer.className = "absolute top-4 right-4";
+            checkContainer.innerHTML = '<span class="material-symbols-outlined text-primary fill-1">check_circle</span>';
+            this.appendChild(checkContainer);
+        });
+    });
+</script>
+
+
+</body></html>

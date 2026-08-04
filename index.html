@@ -7,7 +7,7 @@
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
             rel="stylesheet"
         />
         <link rel="stylesheet" href="styles.css" />
@@ -35,6 +35,9 @@
                     alt="Logo Laiagen"
                     class="logo"
                 />
+                <div class="header-copy">
+                    <h1>Calculadora de inversión IA</h1>
+                </div>
             </div>
             <section class="plan-bar">
                 <div class="plan-start-container plan" data-plan="start">
@@ -64,6 +67,7 @@
                                 <th class="heaader-table">Valor</th>
                                 <th class="heaader-table">Cantidad</th>
                                 <th class="heaader-table">Total</th>
+                                <th class="heaader-table"></th>
                             </tr>
                         </thead>
 
@@ -71,21 +75,21 @@
 
                         <tfoot>
                             <tr>
-                                <td class="int-item">Integración Total</td>
-                                <td class="int-total">0</td>
+                                <td colspan="3" class="int-item">Integración Total</td>
+                                <td colspan="2" class="int-total">0</td>
                             </tr>
 
                             <tr>
-                                <td class="int-item">Dsc %</td>
-                                <td>
-                                    <input type="number" class="input-dsc" />
+                                <td colspan="3" class="int-item">Dsc %</td>
+                                <td colspan="2">
+                                    <input type="number" class="input-dsc" min="0" max="100" value="15" />
                                 </td>
                             </tr>
                             <tr>
-                                <td class="final-total-text">
+                                <td colspan="3" class="final-total-text">
                                     Costo de Integraciones
                                 </td>
-                                <td class="int-total-final">0</td>
+                                <td colspan="2" class="int-total-final">0</td>
                             </tr>
                         </tfoot>
                     </table>
@@ -99,12 +103,6 @@
                     <table class="cost-calculator">
                         <thead>
                             <tr>
-                                <th class="h-invisible"></th>
-                                <th class="h-invisible"></th>
-                                <th colspan="5">Importes por mes</th>
-                            </tr>
-
-                            <tr>
                                 <th>Items</th>
                                 <th>Cantidad</th>
                                 <th class="header-mes">Mes 1 ($)</th>
@@ -116,16 +114,16 @@
                         </thead>
 
                         <tbody id="tabla-costos">
-                            <tr data-precio="0.22">
+                            <tr data-precio="0.24">
                                 <td class="cost-item">Minutos de voz IA</td>
                                 <td>
-                                    <input type="number" class="cantidad" />
+                                    <input type="number" class="cantidad" min="0"/>
                                 </td>
                                 <td class="mes1">0</td>
-                                <td><input type="number" class="usado" /></td>
+                                <td><input type="number" class="usado" min="0" /></td>
                                 <td class="saldo">0</td>
                                 <td>
-                                    <input type="number" class="agregado" />
+                                    <input type="number" class="agregado" min="0"/>
                                 </td>
                                 <td class="mes-n-result">0</td>
                             </tr>
@@ -133,13 +131,13 @@
                             <tr data-precio="0.08">
                                 <td class="cost-item">Mensajes IA</td>
                                 <td>
-                                    <input type="number" class="cantidad" />
+                                    <input type="number" class="cantidad" min="0" />
                                 </td>
                                 <td class="mes1">0</td>
-                                <td><input type="number" class="usado" /></td>
+                                <td><input type="number" class="usado" min="0" /></td>
                                 <td class="saldo">0</td>
                                 <td>
-                                    <input type="number" class="agregado" />
+                                    <input type="number" class="agregado" min="0"/>
                                 </td>
                                 <td class="mes-n-result">0</td>
                             </tr>
@@ -147,13 +145,13 @@
                             <tr data-precio="0.01">
                                 <td class="cost-item">Webhooks</td>
                                 <td>
-                                    <input type="number" class="cantidad" />
+                                    <input type="number" class="cantidad" min="0" />
                                 </td>
                                 <td class="mes1">0</td>
-                                <td><input type="number" class="usado" /></td>
+                                <td><input type="number" class="usado" min="0"/></td>
                                 <td class="saldo">0</td>
                                 <td>
-                                    <input type="number" class="agregado" />
+                                    <input type="number" class="agregado" min="0"/>
                                 </td>
                                 <td class="mes-n-result">0</td>
                             </tr>
@@ -161,13 +159,13 @@
                             <tr data-precio="0.00088">
                                 <td class="cost-item">Email</td>
                                 <td>
-                                    <input type="number" class="cantidad" />
+                                    <input type="number" class="cantidad" min="0"/>
                                 </td>
                                 <td class="mes1">0</td>
-                                <td><input type="number" class="usado" /></td>
+                                <td><input type="number" class="usado" min="0" /></td>
                                 <td class="saldo">0</td>
                                 <td>
-                                    <input type="number" class="agregado" />
+                                    <input type="number" class="agregado" min="0" />
                                 </td>
                                 <td class="mes-n-result">0</td>
                             </tr>
@@ -183,7 +181,7 @@
                                 <td></td>
                                 <td></td>
                                 <td>
-                                    <input type="number" id="fee-mensual" />
+                                    <input type="number" id="fee-mensual" min="0" />
                                 </td>
                             </tr>
 
@@ -218,6 +216,36 @@
                     </div>
                 </section>
             </div>
+            
+            <section class="resultados-container" aria-label="Resumen de resultados">
+                <article class="resultado-card resultado-integraciones">
+                    <span>Setup inicial</span>
+                    <strong id="resumen-integraciones">0</strong>
+                </article>
+
+                <div class="resultado-card resultado-final">
+                    <span>Inversión mensual finall</span>
+                    <strong id="precio-mensual-final">$ 0</strong>
+                </div>
+
+                <div class="resultado-card resultado-final">
+                    <span>Proyección anual</span>
+                    <strong id="precio-anual-final">$ 0</strong>
+                </div>
+                
+
+                <div class="resultado-card margen-card" id="card-margen">
+                    <span>Estado del margen</span>
+                    <strong id="estado-margen">Sin calcular</strong>
+                </div>
+            </section>
+
+
+            <button id="btn-vista-interna" class="btn-vista-interna">
+                Vista interna
+            </button>
+
+            <footer class="footer-calculo">Laiagen</footer>
         </section>
         <script src="script.js"></script>
     </body>

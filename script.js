@@ -12,6 +12,7 @@ const planes = {
     start: [
         "Integración a CRM",
         "Asistente IA Whatsapp",
+        "Asistente IA Redes Sociales",
         "Calendario de agendas"
     ],
     sales: [
@@ -25,7 +26,7 @@ const planes = {
     ],
     growth: [
         "Integración a CRM",
-        "LLamadas IA",
+        "Asistente LLamadas IA",
         "Asistente IA Whatsapp",
         "Asistente IA Redes Sociales",
         "Web Call IA",
@@ -63,11 +64,123 @@ botonesPlan.forEach(boton => {
     });
 });
 
+botonesPlan[0].classList.add("active");
+renderizarIntegraciones("start");
+
 function formatear(numero) {
     return "$ " + Number(numero.toFixed(3));
 }
+function formatearCantidad(numero) {
+    return String(Number(numero.toFixed(3)));
+}
 function limpiarNumero(texto) {
     return parseFloat(texto.replace("$", "").trim()) || 0;
+}
+
+const CONFIG_COMERCIAL = {
+    margenObjetivo: 40,
+    margenMinimo: 25
+};
+
+function calcularPrecioConMargen(costo, margenPorcentaje) {
+    if (costo <= 0) return 0;
+
+    return costo / (1 - margenPorcentaje / 100);
+}
+
+function calcularMargenActual(precioFinal, costo) {
+    if (precioFinal <= 0) return 0;
+
+    return ((precioFinal - costo) / precioFinal) * 100;
+}
+
+function actualizarPrecioFinal(costoBase) {
+    const precioMensualFinal = calcularPrecioConMargen(
+        costoBase,
+        CONFIG_COMERCIAL.margenObjetivo
+    );
+
+    const precioAnualFinal = precioMensualFinal * 12;
+
+    const margenActual = calcularMargenActual(precioMensualFinal, costoBase);
+
+    document.getElementById("precio-mensual-final").textContent =
+        formatear(precioMensualFinal);
+
+    document.getElementById("precio-anual-final").textContent =
+        formatear(precioAnualFinal);
+
+    actualizarEstadoMargen(margenActual);
+}
+
+function actualizarEstadoMargen(margenActual) {
+    const estadoMargen = document.getElementById("estado-margen");
+    const cardMargen = document.getElementById("card-margen");
+
+    cardMargen.classList.remove("margen-ok", "margen-alerta", "margen-riesgo");
+
+    if (margenActual >= CONFIG_COMERCIAL.margenObjetivo) {
+        estadoMargen.textContent = `Saludable (${formatearCantidad(margenActual)}%)`;
+        cardMargen.classList.add("margen-ok");
+    } else if (margenActual >= CONFIG_COMERCIAL.margenMinimo) {
+        estadoMargen.textContent = `Aceptable (${formatearCantidad(margenActual)}%)`;
+        cardMargen.classList.add("margen-alerta");
+    } else {
+        estadoMargen.textContent = `Riesgo (${formatearCantidad(margenActual)}%)`;
+        cardMargen.classList.add("margen-riesgo");
+    }
+}
+
+function validarNumerosNoNegativos(contenedor) {
+    const inputs = contenedor.querySelectorAll('input[type="number"]');
+
+    for (const input of inputs) {
+        if (input.value === "") {
+            input.classList.remove("input-error");
+            continue;
+        }
+
+        const valor = Number(input.value);
+
+        if (Number.isNaN(valor) || valor < 0) {
+            input.classList.add("input-error");
+            input.focus();
+            alert("No se aceptan números negativos.");
+            return false;
+        }
+
+        if (input.classList.contains("input-dsc") && valor > 100) {
+            input.classList.add("input-error");
+            input.focus();
+            alert("El descuento no puede ser mayor a 100%.");
+            return false;
+        }
+
+        input.classList.remove("input-error");
+    }
+
+    return true;
+}
+
+function sincronizarResumenes() {
+    const resumenIntegraciones = document.getElementById("resumen-integraciones");
+
+    if (resumenIntegraciones) {
+        resumenIntegraciones.textContent = document.querySelector(".int-total-final").textContent;
+    }
+}
+
+function activarResultado(cardActivo, cardInactivo) {
+    const activo = document.getElementById(cardActivo);
+    const inactivo = document.getElementById(cardInactivo);
+
+    if (activo) {
+        activo.classList.add("resultado-activo");
+    }
+
+    if (inactivo) {
+        inactivo.classList.remove("resultado-activo");
+    }
 }
 
 function renderizarIntegraciones(plan) {
@@ -93,11 +206,11 @@ function renderizarIntegraciones(plan) {
     });
 
     //SOLO si es enterprise → agregar botón +
-    if (plan === "enterprise") {
+    if (["enterprise", "growth", "start", "sales"].includes(plan)) {
         const filaExtra = document.createElement("tr");
 
         filaExtra.innerHTML = `
-            <td class="int-item celda-boton">
+            <td colspan="5" class="int-item celda-boton">
                 <button id="btn-agregar-item">+ Agregar</button>
             </td>
         `;
@@ -142,6 +255,9 @@ document.addEventListener("click", (e) => {
 const btnCalcularInt = document.getElementById("btn-calcular-integraciones");
 
 btnCalcularInt.addEventListener("click", () => {
+    if (!validarNumerosNoNegativos(document.querySelector(".integration-calculator-container"))) {
+        return;
+    }
 
     const filas = document.querySelectorAll("#tabla-integraciones tr");
 
@@ -179,11 +295,16 @@ btnCalcularInt.addEventListener("click", () => {
     document.querySelectorAll(".cost-int").forEach(el => {
     el.textContent = formatear(totalFinal);
     });
+
+    sincronizarResumenes();
 });
 
 const btnMes1 = document.getElementById("btn-calcular-mes1");
 
 btnMes1.addEventListener("click", () => {
+    if (!validarNumerosNoNegativos(document.querySelector(".costs-calculator-container"))) {
+        return;
+    }
 
     const filas = document.querySelectorAll("#tabla-costos tr");
 
@@ -204,12 +325,22 @@ btnMes1.addEventListener("click", () => {
     //  usar limpiarNumero porque tiene $
     const integraciones = limpiarNumero(document.querySelector(".cost-int").textContent);
 
-    document.querySelectorAll(".total-cost")[0].textContent = formatear(totalMes1 + integraciones);
+    const totalBaseMes1 = totalMes1 + integraciones;
+
+    document.querySelectorAll(".total-cost")[0].textContent = formatear(totalBaseMes1);
+    
+    actualizarPrecioFinal(totalBaseMes1);
+    
+    activarResultado("card-total-mes1", "card-total-mes-agregado");
+    sincronizarResumenes();
 });
 
 const btnMesN = document.getElementById("btn-calcular-costos");
 
 btnMesN.addEventListener("click", () => {
+    if (!validarNumerosNoNegativos(document.querySelector(".costs-calculator-container"))) {
+        return;
+    }
 
     const filas = document.querySelectorAll("#tabla-costos tr");
 
@@ -235,10 +366,14 @@ btnMesN.addEventListener("click", () => {
 
         // SALDO
         const saldo = cantidad - usado;
-        fila.querySelector(".saldo").textContent = formatear(saldo);
+        fila.querySelector(".saldo").textContent = formatearCantidad(saldo);
 
         // MES N (solo lo nuevo que compra)
-        const costoMesN = agregado * precio;
+        // MES AGREGADO
+        // Se calcula usando el saldo que sobró + la cantidad agregada
+        const cantidadDisponibleMesAgregado = saldo + agregado;
+        const costoMesN = cantidadDisponibleMesAgregado * precio;
+
         fila.querySelector(".mes-n-result").textContent = formatear(costoMesN);
 
         totalMes1 += costoMes1;
@@ -249,8 +384,31 @@ btnMesN.addEventListener("click", () => {
 
     const fee = parseFloat(document.getElementById("fee-mensual").value) || 0;
 
-    document.querySelectorAll(".total-cost")[0].textContent = formatear(totalMes1 + integraciones);
-    document.querySelectorAll(".total-cost")[1].textContent = formatear(totalMesN + integraciones + fee);
+    const totalBaseMes1 = totalMes1 + integraciones;
+    const totalBaseMesAgregado = totalMesN + integraciones + fee;
+    
+    document.querySelectorAll(".total-cost")[0].textContent = formatear(totalBaseMes1);
+    document.querySelectorAll(".total-cost")[1].textContent = formatear(totalBaseMesAgregado);
+    
+    actualizarPrecioFinal(totalBaseMesAgregado);
+    
+    activarResultado("card-total-mes-agregado", "card-total-mes1");
+    sincronizarResumenes();
 
 });
+
+const btnVistaInterna = document.getElementById("btn-vista-interna");
+const cardMargen = document.getElementById("card-margen");
+
+btnVistaInterna.addEventListener("click", () => {
+    cardMargen.classList.toggle("visible");
+
+    if (cardMargen.classList.contains("visible")) {
+        btnVistaInterna.textContent = "Ocultar vista interna";
+    } else {
+        btnVistaInterna.textContent = "Vista interna";
+    }
+});
+
+sincronizarResumenes();
 
